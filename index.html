@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EzyHelpers - Employment Opportunities for Odisha</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .company-name {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #2E7D32;
+            margin-bottom: 10px;
+        }
+        
+        .company-tagline {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .odia-text {
+            font-size: 1.1rem;
+            color: #2E7D32;
+            font-weight: bold;
+        }
+        
+        .section {
+            background: white;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            color: #2E7D32;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .stat-box {
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            font-weight: bold;
+        }
+        
+        .important-highlight {
+            background: #FFF3E0;
+            border: 2px solid #FF9800;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .important-highlight h3 {
+            color: #FF9800;
+            margin-bottom: 10px;
+        }
+        
+        .salary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .salary-box {
+            background: #E8F5E8;
+            border: 2px solid #4CAF50;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .salary-amount {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2E7D32;
+            margin-bottom: 10px;
+        }
+        
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .work-box {
+            background: #F0F8F0;
+            border-left: 5px solid #4CAF50;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        
+        .work-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2E7D32;
+            margin-bottom: 10px;
+        }
+        
+        .work-box ul {
+            padding-left: 20px;
+        }
+        
+        .work-box li {
+            margin-bottom: 5px;
+        }
+        
+        .safety-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .safety-box {
+            background: #E3F2FD;
+            border: 2px solid #2196F3;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .safety-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #2196F3;
+        }
+        
+        .process-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        
+        .process-step {
+            background: white;
+            border: 3px solid #4CAF50;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 5px;
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .process-step:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #4CAF50;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .step-number {
+            background: #4CAF50;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+        }
+        
+        .contact-section {
+            background: #2E7D32;
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 25px;
+        }
+        
+        .contact-info {
+            font-size: 1.1rem;
+            margin: 8px 0;
+        }
+        
+        .testimonial-box {
+            background: #FFF8E1;
+            border-left: 5px solid #FFC107;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            color: #FF9800;
+            margin-top: 10px;
+            font-style: normal;
+        }
+        
+        .benefit-list {
+            background: #F0F8F0;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .benefit-list ul {
+            padding-left: 20px;
+        }
+        
+        .benefit-list li {
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header, .section {
+                padding: 20px;
+            }
+            
+            .company-name {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .process-container {
+                flex-direction: column;
+            }
+            
+            .process-step:not(:last-child)::after {
+                content: '↓';
+                right: 50%;
+                top: auto;
+                bottom: -15px;
+                transform: translateX(50%);
+            }
+        }
+        
+        .bilingual-text {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0;
+        }
+        
+        .english-text {
+            flex: 1;
+            margin-right: 10px;
+        }
+        
+        .odia-translation {
+            flex: 1;
+            color: #2E7D32;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="company-name">EzyHelpers</div>
+            <div class="company-tagline">Your Trusted Partner for Employment in Bangalore</div>
+            <div class="odia-text">ବାଂଗାଲୋରରେ ଚାକିରି ପାଇଁ ଆପଣଙ୍କର ବିଶ୍ୱସ୍ତ ସାଥୀ</div>
+        </div>
+
+        <!-- Company Strength Section -->
+        <div class="section">
+            <div class="section-title">Our Company Strength | ଆମର କମ୍ପାନୀର ଶକ୍ତି</div>
+            
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-number">250+</div>
+                    <div class="stat-label">Helpers from Odisha<br/>in Bangalore<br/>ବାଂଗାଲୋରରେ ଓଡ଼ିଆ ସହାୟକ</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">5000+</div>
+                    <div class="stat-label">Total Helpers<br/>Across India<br/>ସମସ୍ତ ଭାରତରେ ସହାୟକ</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">5+</div>
+                    <div class="stat-label">Years of<br/>Trusted Service<br/>ବର୍ଷର ବିଶ୍ୱସ୍ତ ସେବା</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Satisfied Helpers<br/>& Families<br/>ସନ୍ତୁଷ୍ଟ ସହାୟକ ଓ ପରିବାର</div>
+                </div>
+            </div>
+            
+            <div class="important-highlight">
+                <h3>Success Story | ସଫଳତାର କାହାଣୀ</h3>
+                <p><strong>Our Odisha helpers are doing very well in Bangalore and earning good money while living safely and with respect.</strong></p>
+                <p><strong>ଆମର ଓଡ଼ିଆ ସହାୟକମାନେ ବାଂଗାଲୋରରେ ଭଲ ଅଛନ୍ତି ଏବଂ ନିରାପଦରେ ସମ୍ମାନର ସହିତ ଭଲ ଟଙ୍କା ରୋଜଗାର କରୁଛନ୍ତି।</strong></p>
+            </div>
+        </div>
+
+        <!-- Salary Structure Section -->
+        <div class="section">
+            <div class="section-title">Monthly Salary Details | ମାସିକ ଦରମା ବିବରଣୀ</div>
+
+          <div class="salary-box">
+                    <div class="salary-amount">₹8,000 - ₹12,000</div>
+                    <div><strong>Part-time Work | ଅଂଶକାଳୀନ କାମ</strong></div>
+                    <div class="benefit-list">
+                        <ul>
+                            <li>4-6 hours daily | ଦିନକୁ 4-6 ଘଣ୍ଟା</li>
+                            <li>Flexible timing | ନମନୀୟ ସମୟ</li>
+                            <li>Multiple houses possible | ଏକାଧିକ ଘରେ କାମ</li>
+                        </ul>
+                    </div>
+                </div>
+            
+            <div class="salary-grid">
+                <div class="salary-box">
+                    <div class="salary-amount">₹15,000 - ₹20,000</div>
+                    <div><strong>Full-time House Work | ପୂର୍ଣ୍ଣକାଳୀନ ଘର କାମ</strong></div>
+                    <div class="benefit-list">
+                        <ul>
+                            <li>Monthly salary | ମାସିକ ଦରମା</li>
+                            <li>Stay + Food provided | ରହିବା + ଖାଇବା</li>
+                            <li>One day off per week | ସପ୍ତାହରେ ଗୋଟିଏ ଦିନ ଛୁଟି</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="salary-box">
+                    <div class="salary-amount">₹18,000 - ₹25,000</div>
+                    <div><strong>Childcare/Elderly Care | ଶିଶୁ/ବୟସ୍କ ଯତ୍ନ</strong></div>
+                    <div class="benefit-list">
+                        <ul>
+                            <li>Specialized work | ବିଶେଷ କାମ</li>
+                            <li>Higher salary | ଅଧିକ ଦରମା</li>
+                            <li>Respectful families | ସମ୍ମାନଜନକ ପରିବାର</li>
+                        </ul>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <div class="important-highlight">
+                <h3>Extra Earning Opportunity | ଅତିରିକ୍ତ ଆୟର ସୁଯୋଗ</h3>
+                <p><strong>With our new mobile app system, earn ₹200-500 extra per service!</strong></p>
+                <p><strong>ଆମର ନୂତନ ମୋବାଇଲ ଆପ୍ ସିଷ୍ଟମରେ ପ୍ରତି ସେବା ପାଇଁ ₹200-500 ଅତିରିକ୍ତ ଆୟ!</strong></p>
+            </div>
+        </div>
+
+        <!-- Work Details Section -->
+        <div class="section">
+            <div class="section-title">Types of Work | କାମର ପ୍ରକାର</div>
+            
+            <div class="work-grid">
+                <div class="work-box">
+                    <div class="work-title">House Cleaning | ଘର ପରିସ୍କାର</div>
+                    <ul>
+                        <li>Sweeping and mopping | ଝାଡ଼ୁ ଓ ପୋଛା</li>
+                        <li>Washing dishes | ବର୍ତ୍ତନ ଧୋଇବା</li>
+                        <li>Bathroom cleaning | ବାଥରୁମ ସଫା</li>
+                        <li>Organizing house | ଘର ସଜାଇବା</li>
+                    </ul>
+                </div>
+                
+                <div class="work-box">
+                    <div class="work-title">Cooking | ରନ୍ଧନ କାର୍ଯ୍ୟ</div>
+                    <ul>
+                        <li>Chinese food cooking | ଚାଇନିଜ୍ ଖାଦ୍ୟ ରାନ୍ଧିବା</li>
+                        <li>North Indian food | ଉତ୍ତର ଭାରତୀୟ ଖାଦ୍ୟ</li>
+                        <li>South Indian food | ଦକ୍ଷିଣ ଭାରତୀୟ ଖାଦ୍ୟ</li>
+                        <li>Vegetable cutting | ପନିପରିବା କାଟିବା</li>
+                    </ul>
+                </div>
+                
+                <div class="work-box">
+                    <div class="work-title">Childcare | ଶିଶୁ ଯତ୍ନ</div>
+                    <ul>
+                        <li>Taking care of children | ପିଲାଙ୍କ ଯତ୍ନ</li>
+                        <li>Feeding help | ଖାଇବାରେ ସାହାଯ୍ୟ</li>
+                        <li>Playing with kids | ପିଲାଙ୍କ ସହ ଖେଳିବା</li>
+                        <li>Making baby food | ଶିଶୁ ଖାଦ୍ୟ ପ୍ରସ୍ତୁତି</li>
+                        <li>School pickup/drop | ସ୍କୁଲ ନେଇଯିବା/ଆଣିବା</li>
+                    </ul>
+                </div>
+                
+                <div class="work-box">
+                    <div class="work-title">Elderly Care | ବୟସ୍କ ଯତ୍ନ</div>
+                    <ul>
+                        <li>Helping elderly people | ବୟସ୍କଙ୍କ ସାହାଯ୍ୟ</li>
+                        <li>Medicine reminders | ଔଷଧ ମନେରଖିବା</li>
+                        <li>Doctor visits | ଡାକ୍ତର ଦେଖାଇବା</li>
+                        <li>Companionship | ସାଥୀ ହୋଇ ରହିବା</li>
+                    </ul>
+                </div>
+                
+                <div class="work-box">
+                    <div class="work-title">Other Work | ଅନ୍ୟାନ୍ୟ କାମ</div>
+                    <ul>
+                        <li>Washing clothes | କପଡ଼ା ଧୋଇବା</li>
+                        <li>Ironing | ଇସ୍ତ୍ରି କରିବା</li>
+                        <li>Market shopping | ବଜାର କରିବା</li>
+                        <li>Top-up work (extra hours/occasional tasks) | ଟପ୍-ଅପ୍ କାମ (ଅତିରିକ୍ତ ସମୟ/ଅବସରକାଳୀନ କାମ)</li>
+                        <li>General help | ସାଧାରଣ ସାହାଯ୍ୟ</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Safety Measures Section -->
+        <div class="section">
+            <div class="section-title">Safety for Helpers (Especially Women) | ସହାୟକଙ୍କ ସୁରକ୍ଷା (ବିଶେଷକରି ମହିଳା)</div>
+            
+            <div class="safety-grid">
+                <div class="safety-box">
+                    <div class="safety-icon">📞</div>
+                    <div><strong>24/7 Help Phone</strong><br/>
+                    <strong>24/7 ସାହାଯ୍ୟ ଫୋନ</strong><br/>
+                    Always available for help</div>
+                </div>
+                
+                <div class="safety-box">
+                    <div class="safety-icon">🏥</div>
+                    <div><strong>Medical Insurance</strong><br/>
+                    <strong>ଚିକିତ୍ସା ବୀମା</strong><br/>
+                    Full medical support</div>
+                </div>
+                
+                <div class="safety-box">
+                    <div class="safety-icon">🔍</div>
+                    <div><strong>Family Verification</strong><br/>
+                    <strong>ପରିବାର ଯାଞ୍ଚ</strong><br/>
+                    All families are checked</div>
+                </div>
+                
+                <div class="safety-box">
+                    <div class="safety-icon">👥</div>
+                    <div><strong>Women Staff Support</strong><br/>
+                    <strong>ମହିଳା କର୍ମଚାରୀ ସହାୟତା</strong><br/>
+                    Female staff for women helpers</div>
+                </div>
+                
+                <div class="safety-box">
+                    <div class="safety-icon">🏠</div>
+                    <div><strong>Safe Housing</strong><br/>
+                    <strong>ନିରାପଦ ବାସ</strong><br/>
+                    Emergency safe stay option</div>
+                </div>
+                
+                <div class="safety-box">
+                    <div class="safety-icon">⚖️</div>
+                    <div><strong>Legal Help</strong><br/>
+                    <strong>ଆଇନଗତ ସହାୟତା</strong><br/>
+                    Complete legal support</div>
+                </div>
+
+                <div class="safety-box">
+                    <div class="safety-icon">🤝</div>
+                    <div><strong>Customer Matching</strong><br/>
+                    <strong>ଗ୍ରାହକ ସମନ୍ୱୟ</strong><br/>
+                    Right family fit for every helper</div>
+                </div>
+                
+                <div class="safety-box">
+                    <div class="safety-icon">🗣️</div>
+                    <div><strong>Helper Counselling</strong><br/>
+                    <strong>ସହାୟକ ପରାମର୍ଶ</strong><br/>
+                    Guidance & wellbeing check-ins</div>
+                </div>
+            </div>
+            
+            <div class="testimonial-box">
+                <p>"Working with EzyHelpers changed my life. I feel safe and respected. My family is now happy."</p>
+                <p>"EzyHelpers ରେ କାମ କରିବା ମୋ ଜୀବନ ବଦଳାଇ ଦେଇଛି। ମୁଁ ନିରାପଦ ଅନୁଭବ କରେ ଏବଂ ସମ୍ମାନ ପାଏ।"</p>
+                <div class="testimonial-author">- Sita Mohanty, from Bhadrak, working in Bangalore for 3 years</div>
+            </div>
+        </div>
+
+        <!-- Community Feedback Section -->
+        <div class="section">
+            <div class="section-title">Community Feedback | ସମୁଦାୟର ପ୍ରତିକ୍ରିୟା</div>
+            <div class="benefit-list">
+                <ul>
+                    <li><strong>Trustworthy</strong> | ବିଶ୍ୱସ୍ତ</li>
+                    <li><strong>Quality of Work</strong> | କାମର ଗୁଣବତ୍ତା</li>
+                    <li><strong>Professionalism</strong> | ପେଶାଦାରୀପଣା</li>
+                </ul>
+            </div>
+            <div class="important-highlight">
+                <h3>We generally receive very good feedback about helpers from Odisha.</h3>
+                <p><strong>ଓଡିଶାରୁ ଆସିଥିବା ସହାୟକମାନଙ୍କ ବିଷୟରେ ଆମେ ସାଧାରଣତଃ ଖୁବ ଭଲ ପ୍ରତିକ୍ରିୟା ପାଉଛୁ।</strong></p>
+            </div>
+        </div>
+
+        <!-- Benefits Section -->
+        <div class="section">
+            <div class="section-title">Additional Benefits | ଅତିରିକ୍ତ ସୁବିଧା</div>
+            
+            <div class="work-grid">
+                <div class="work-box">
+                    <div class="work-title">Free Training | ମାଗଣା ପ୍ରଶିକ୍ଷଣ</div>
+                    <ul>
+                        <li>Hindi/English language | ହିନ୍ଦୀ/ଇଂରାଜୀ ଭାଷା</li>
+                        <li>Cooking skills improvement | ରନ୍ଧନ ଦକ୍ଷତା ବୃଦ୍ଧି</li>
+                        <li>Customer service training | ଗ୍ରାହକ ସେବା ପ୍ରଶିକ୍ଷଣ</li>
+                        <li>Mobile app usage | ମୋବାଇଲ ଆପ୍ ବ୍ୟବହାର</li>
+                    </ul>
+                </div>
+                
+                <div class="work-box">
+                    <div class="work-title">Financial Help | ଆର୍ଥିକ ସହାୟତା</div>
+                    <ul>
+                        <li>Bank account opening | ବ୍ୟାଙ୍କ ଆକାଉଣ୍ଟ</li>
+                        <li>UPI payment system | UPI ପେମେଣ୍ଟ</li>
+                        <li>Savings plan advice | ସଞ୍ଚୟ ଯୋଜନା</li>
+                        <li>Emergency loan help | ଜରୁରୀ ଋଣ ସାହାଯ୍ୟ</li>
+                    </ul>
+                </div>
+                
+                <div class="work-box">
+                    <div class="work-title">Community Support | ସାମୁଦାୟିକ ସହାୟତା</div>
+                    <ul>
+                        <li>Odia helpers group | ଓଡ଼ିଆ ସହାୟକ ଗୋଷ୍ଠୀ</li>
+                        <li>Festival celebrations | ତ୍ୟୋହାର ପାଳନ</li>
+                        <li>Mutual help network | ପାରସ୍ପରିକ ସାହାଯ୍ୟ</li>
+                        <li>Home-like feeling | ଘର ଭଳି ଅନୁଭବ</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="contact-section">
+            <h3>Contact Us | ଯୋଗାଯୋଗ କରନ୍ତୁ</h3>
+            <div class="contact-info"><strong>Phone | ଫୋନ:</strong> +91-7498091833</div>
+            <div class="contact-info"><strong>Email | ଇମେଲ:</strong> contact@ezyhelpers.com</div>
+            <div class="contact-info"><strong>Address | ଠିକଣା:</strong> EzyHelpers Office, Bangalore</div>
+            <div class="contact-info"><strong>24/7 Emergency Helpline | ଜରୁରୀ ହେଲ୍ପଲାଇନ:</strong> +91-9008596005</div>
+            
+            <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; margin-top: 15px;">
+                <strong>Language Support | ଭାଷା ସହାୟତା:</strong> Our staff speaks Odia, Hindi, English and Kannada<br/>
+                <strong>ଆମ କର୍ମଚାରୀ ଓଡ଼ିଆ, ହିନ୍ଦୀ, ଏବଂ ଇଂରାଜୀ କହିପାରନ୍ତି</strong>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
